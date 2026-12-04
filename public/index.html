@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalSpeak - Academia de Idiomas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="hero">
+       <div class="hero-contenido">
+            <img src="logo.jpg" alt="Logo Academia" style="width: 95px; height: 95px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+            <br>
+            <span class="etiqueta"> Plataforma Académica</span>
+            <h1>GlobalSpeak Academy</h1>
+            <p>Administración y catálogo oficial de cursos de idiomas</p>
+        </div>
+    </header>
+
+    <div class="contenedor">
+        <div id="mensaje" class="mensaje"></div>
+
+        <!-- Formulario -->
+        <form id="formCurso" class="tarjeta">
+            <h2 id="tituloForm">✨ Registrar Nuevo Curso</h2>
+            <input type="hidden" id="cursoId">
+
+            <div class="fila">
+                <label>Idioma:
+                    <input type="text" id="idioma" placeholder="Ej. Inglés, Francés, Japonés">
+                </label>
+                <label>Nivel:
+                    <input type="text" id="nivel" placeholder="Ej. A1 Básico, B2 Avanzado">
+                </label>
+            </div>
+
+            <div class="fila">
+                <label>Profesor:
+                    <input type="text" id="profesor" placeholder="Nombre del docente">
+                </label>
+                <label>Año de apertura:
+                    <input type="number" id="anio" placeholder="Ej. 2026">
+                </label>
+                <label>Cupo disponible:
+                    <input type="number" id="cupo" placeholder="Ej. 15">
+                </label>
+            </div>
+
+            <div class="botones">
+                <button type="button" id="btnGuardar" class="btn-primario" onclick="guardarCurso()">Guardar Curso</button>
+                <button type="button" id="btnActualizar" class="btn-actualizar" onclick="actualizarCurso()" style="display:none;">Actualizar Curso</button>
+                <button type="button" class="btn-secundario" onclick="limpiarFormulario()">Limpiar</button>
+            </div>
+        </form>
+
+        <!-- Búsqueda por ID -->
+        <div class="tarjeta busqueda">
+            <label>🔍 Buscar curso por ID:
+                <input type="number" id="buscarId" placeholder="Ingresa el ID...">
+            </label>
+            <button type="button" class="btn-primario" onclick="buscarPorId()">Buscar</button>
+            <button type="button" class="btn-secundario" onclick="consultarCursos()">Ver Todos</button>
+        </div>
+
+        <!-- Tabla -->
+        <div class="tarjeta">
+            <h2>📚 Cursos Disponibles</h2>
+            <div class="tabla-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Idioma</th>
+                            <th>Nivel</th>
+                            <th>Profesor</th>
+                            <th>Año</th>
+                            <th>Cupo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCursos"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
